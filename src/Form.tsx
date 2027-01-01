@@ -4,6 +4,7 @@ import { clash, db, newRecord, setDeleted, type ScoutRecord, type Settings } fro
 import matchFields from './config/match.json';
 import pitFields from './config/pit.json';
 import Combo, { useRoster } from './Combo';
+import { matchName } from './online';
 import fallback from './config/schedule.json';
 import assignments from './config/assignments.json';
 
@@ -141,7 +142,7 @@ export default function Form({ type, s }: { type: 'match' | 'pit'; s: Settings }
     {!saved?.some(r => r.event === s.event) && <p className="text-muted">Nothing saved yet.</p>}
     <div className="grid gap-3 lg:grid-cols-2">
       {(saved ?? []).filter(r => r.event === s.event).sort((a, b) => b.updatedAt - a.updatedAt).map(r => <div key={r.id} className="card !py-2 flex items-center gap-2">
-        <span className={`flex-1 ${r.deletedAt ? 'line-through text-muted' : ''}`}>{r.match ? `Match ${r.match}, ` : ''}team {r.team} <small className="text-muted">{r.scout}</small></span>
+        <span className={`flex-1 ${r.deletedAt ? 'line-through text-muted' : ''}`}>{r.match ? `${matchName(r.match)}, ` : ''}team {r.team} <small className="text-muted">{r.scout}</small></span>
         {!r.deletedAt && <button className="px-3 underline" onClick={() => {
           // Don't overwrite a half-filled form.
           if (d.team || d.match || Object.keys(d.values).length) return setMsg('⚠ Save or cancel the current form first.');

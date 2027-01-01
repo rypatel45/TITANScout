@@ -1,6 +1,11 @@
 import { db } from './db';
 
 export interface Match { match: number; red: number[]; blue: number[]; }
+
+// Playoffs and finals get their own number ranges, so they never overwrite a qualification record.
+const matchNumber = (m: any): number | undefined => m.comp_level === 'qm' ? m.match_number
+  : m.comp_level === 'sf' ? 1000 + m.set_number : m.comp_level === 'f' ? 2000 + m.match_number : undefined;
+export const matchName = (n: number) => n > 2000 ? `Final ${n - 2000}` : n > 1000 ? `Playoff ${n - 1000}` : `Qual ${n}`;
 export interface External { schedule?: Match[]; code?: string; logos?: Record<number, string>; opr?: Record<number, number>; names: Record<number, string>; epa: Record<number, number>; at?: number; }
 export const none: External = { names: {}, epa: {} };
 /** Fetches what it can. A failed source keeps its old cached values. */
@@ -27,9 +32,9 @@ export async function refresh(cacheKey: string, event: string, key: string, cach
     try {
       const all = await get(`https://www.thebluealliance.com/api/v3/event/${event}/matches/simple`, h);
       const side = (a: any) => a.team_keys.map((k: string) => Number(k.slice(3)));
-      const quals = all.filter((m: any) => m.comp_level === 'qm').map((m: any) => ({ match: m.match_number, red: side(m.alliances.red), blue: side(m.alliances.blue) }));
-      if (quals.length) next.schedule = quals.sort((a: Match, b: Match) => a.match - b.match);
-      else errors.push('match schedule (The Blue Alliance lists no qualification matches for this code yet)');
+      const found: Match[] = all.filter((m: any) => matchNumber(m)).map((m: any) => ({ match: matchNumber(m)!, red: side(m.alliances.red), blue: side(m.alliances.blue) }));
+      if (found.length) next.schedule = found.sort((a, b) => a.match - b.match);
+      else errors.push('match schedule (The Blue Alliance lists no matches for this code yet)');
     } catch { errors.push('schedule'); }
     // OPR is The Blue Alliance's own strength estimate, a backup when Statbotics is down.
     try {

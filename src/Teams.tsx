@@ -1,3 +1,4 @@
+import { matchName } from './online';
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type ScoutRecord, type Settings } from './db';
@@ -29,7 +30,7 @@ export function stats(team: number, records: ScoutRecord[], ext: External) {
   values.verified = seen.length ? 100 * seen.filter(a => a === 'yes').length / seen.length : undefined;
   const notes = [...matches, ...mine.filter(r => r.type === 'pit')].sort((a, b) => b.updatedAt - a.updatedAt).flatMap(r =>
     [...(r.type === 'match' ? matchFields : pitFields)].filter(f => f.type === 'text' && String(r.data[f.id] ?? '').trim())
-      .map(f => `${r.match ? `Match ${r.match}` : `Pit, ${f.label}`} (${r.scout}): ${r.data[f.id]}`));
+      .map(f => `${r.match ? matchName(r.match) : `Pit, ${f.label}`} (${r.scout}): ${r.data[f.id]}`));
   return { team, notes, name: ext.names[team] ?? '', values, has: capabilities.filter(f => pit?.data[f.id] === true) };
 }
 

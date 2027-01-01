@@ -38,7 +38,7 @@ The password screen only deters casual visitors. With no server, it can be bypas
 Run Update and share the QR again whenever the schedule changes.
 
 ## During the event
-- **Match:** choose the qualification match, tap your robot, add the score and notes, save.
+- **Match:** choose the qualification, playoff or final match, tap your robot, add the score and notes, save.
 - Team and match boxes are searchable. A missing number can be typed and used.
 - **Send data:** scouts open **Transfer** and show the QR codes; the lead scans them; the scout marks them as sent.
 - **Rankings** are made by hand in **Pick list**. Lead can view the merged Master list.
@@ -64,5 +64,6 @@ Run Update and share the QR again whenever the schedule changes.
 A new game also needs code changes: `src/Picks.tsx` refers to some 2026 field names.
 
 ## Known limits
-- Qualification matches only; playoffs are not supported yet.
+- In CSV exports, playoff match n is numbered 1000+n and final n is 2000+n.
+- Team averages include playoff matches.
 - No automated tests.

@@ -1,3 +1,4 @@
+import { matchName } from './online';
 import { useEffect, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import QRCode from 'qrcode';
@@ -104,7 +105,7 @@ function ReplacedCopies() {
   return <details className="card">
     <summary>Replaced versions ({copies.length})</summary>
     {copies.map(({ key, record: r }) => <div key={key} className="border-t border-line py-2 text-sm">
-      <p>{r.type}, team {r.team ?? '–'}, match {r.match ?? '–'}, {r.scout}, {new Date(r.updatedAt).toLocaleString()}</p>
+      <p>{r.type}, team {r.team ?? '–'}, {r.match ? matchName(r.match) : 'no match'}, {r.scout}, {new Date(r.updatedAt).toLocaleString()}</p>
       <p className="text-muted break-words">{JSON.stringify(r.data)}{r.deletedAt ? ' (deleted)' : ''}</p>
       <button className="btn-quiet" onClick={() => restore(r).then(ok => { if (!ok) alert('A newer entry exists for this team and match. Delete it first.'); }, () => alert('Could not restore.'))}>Restore this version</button>
     </div>)}

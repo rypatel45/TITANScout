@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from './db';
 import teamList from './config/teams.json';
-import type { External, Match } from './online';
+import { matchName, type External, type Match } from './online';
 
 export interface Option { value: string; label: string; }
 
@@ -18,7 +18,7 @@ export function useRoster(event: string) {
     known, schedule, station: info?.station, names: info?.ext?.names ?? {},
     teamOptions: (known.length ? known : teamList).slice().sort((a, b) => a - b)
       .map(t => ({ value: String(t), label: `${t} ${info?.ext?.names[t] ?? ''}` })),
-    matchOptions: schedule.map(m => ({ value: String(m.match), label: `Qual ${m.match}: ${[...m.red, ...m.blue].join(' ')}` })),
+    matchOptions: schedule.map(m => ({ value: String(m.match), label: `${matchName(m.match)}: ${[...m.red, ...m.blue].join(' ')}` })),
   };
 }
 

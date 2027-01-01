@@ -1,0 +1,43 @@
+@import "tailwindcss";
+/* Change team colours here. */
+@theme {
+  --color-bg: #0B0B0F; --color-card: #16161D; --color-line: #2A2A35;
+  --color-ink: #F4F4F5; --color-muted: #A1A1AA; --color-pink: #FF4D9D;
+}
+/* Layers let Tailwind classes override these defaults. */
+@layer base {
+  body { background: var(--color-bg); color: var(--color-ink); font-family: system-ui, sans-serif; line-height: 1.5; color-scheme: dark; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  h1, h2, b { letter-spacing: -0.02em; }
+  :focus-visible { outline: 2px solid var(--color-pink); outline-offset: 2px; }
+  button, input, select { min-height: 48px; touch-action: manipulation; }
+  button { cursor: pointer; transition: transform .08s, border-color .15s, background-color .15s; }
+  button:active:not(:disabled) { transform: scale(.97); }
+  @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+}
+@layer components {
+  .card { background: var(--color-card); border: 1px solid var(--color-line); border-radius: 16px; padding: 20px; }
+  .field { display: block; width: 100%; background: var(--color-bg); border: 1px solid var(--color-line); border-radius: 10px; padding: 8px 14px; }
+  .field:focus { border-color: var(--color-pink); }
+  .btn { border-radius: 10px; padding: 0 20px; font-weight: 650; background: var(--color-ink); color: var(--color-bg); }
+  .btn-quiet { border-radius: 10px; padding: 0 18px; border: 1px solid var(--color-line); background: var(--color-card); }
+  .btn-quiet:hover { border-color: var(--color-muted); }
+  .heading { font-size: 1rem; font-weight: 650; }
+  section > h2.heading { border-bottom: 1px solid var(--color-line); padding-bottom: 8px; }
+  thead { background: var(--color-bg); }
+  tbody tr:hover { background: rgb(255 255 255 / .04); }
+}
+
+/* Minimal look: flat surfaces, few borders. */
+@layer components {
+  .card { border-color: transparent; border-radius: 12px; padding: 16px; }
+  .btn-quiet { background: transparent; }
+  .heading { font-size: .875rem; color: var(--color-muted); }
+  section > h2.heading { border-bottom: 0; }
+}
+
+/* Panel style: thin borders, tight corners, bold titles. */
+@layer components {
+  .card { border-color: var(--color-line); border-radius: 6px; }
+  .btn, .btn-quiet, .field { border-radius: 4px; }
+  h1 { font-weight: 800; letter-spacing: -0.01em; }
+}

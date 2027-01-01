@@ -1,0 +1,8 @@
+[{"id":"autoFuel","label":"Auto: fuel scored","type":"counter","section":"Auto","step":5},
+{"id":"autoClimb","label":"Auto: climbed the tower","type":"toggle","section":"Auto"},
+{"id":"teleFuel","label":"Fuel scored","type":"counter","section":"Teleop","step":5},
+{"id":"passed","label":"Fuel passed to own side","type":"counter","section":"Teleop","step":5},
+{"id":"defence","label":"Played defence","type":"toggle","section":"Teleop"},
+{"id":"climbLevel","label":"Climb level (0 = none)","type":"counter","section":"Endgame","max":3},
+{"id":"broke","label":"Robot broke or stopped","type":"toggle","section":"Endgame"},
+{"id":"notes","label":"Notes","type":"text","section":"Endgame"}]

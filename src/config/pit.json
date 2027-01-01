@@ -1,0 +1,13 @@
+[{"id":"drivetrain","label":"Drivetrain","type":"text","section":"Robot"},
+{"id":"intakeGround","label":"Intakes from the ground","type":"toggle","section":"Intake"},
+{"id":"intakeOutpost","label":"Intakes from the outpost (human player)","type":"toggle","section":"Intake"},
+{"id":"intakeDepot","label":"Intakes from the depot","type":"toggle","section":"Intake"},
+{"id":"hasAuto","label":"Has an auto","type":"toggle","section":"Auto"},
+{"id":"canAutoClimb","label":"Can climb in auto","type":"toggle","section":"Auto"},
+{"id":"autoNotes","label":"What the auto does","type":"text","section":"Auto"},
+{"id":"canScore","label":"Can score fuel","type":"toggle","section":"Claims"},
+{"id":"canTrench","label":"Can drive under the trench","type":"toggle","section":"Claims"},
+{"id":"canBump","label":"Can cross the bump","type":"toggle","section":"Claims"},
+{"id":"canClimb","label":"Can climb","type":"toggle","section":"Claims"},
+{"id":"canClimbL3","label":"Can climb to level 3","type":"toggle","section":"Claims"},
+{"id":"notes","label":"Notes","type":"text","section":"Claims"}]
